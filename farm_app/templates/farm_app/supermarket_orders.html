@@ -1,0 +1,31 @@
+{% extends 'farm_app/base.html' %}
+{% block title %}Supermarket Orders{% endblock %}
+{% block content %}
+<h2>Orders</h2>
+<a href="{% url 'add_order' %}" class="btn btn-success">Place Order</a>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Delivery Date</th>
+        <th>Farmer</th>
+        <th>Order Received</th>
+        <th>Actions</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.supermarket_name }}</td>
+        <td>{{ order.quantity_ordered }}</td>
+        <td>{{ order.delivery_deadline }}</td>
+        <td>{{ order.farmer }}</td>
+        <td>
+            <input type="checkbox" {% if order.order_received %}checked{% endif %} disabled>
+        </td>
+        <td>
+            <a href="{% url 'edit_order' order.id %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'delete_order' order.id %}" class="btn btn-danger">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

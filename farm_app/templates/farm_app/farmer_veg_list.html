@@ -1,0 +1,25 @@
+{% extends 'farm_app/base.html' %}
+{% block title %}Manage Vegetables{% endblock %}
+{% block content %}
+<h2>Vegetables</h2>
+<a href="{% url 'add_vegetable' %}" class="btn btn-success">Add Vegetable</a>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Fresh Until</th>
+        <th>Actions</th>
+    </tr>
+    {% for veg in vegetables %}
+    <tr>
+        <td>{{ veg.name }}</td>
+        <td>{{ veg.quantity }}</td>
+        <td>{{ veg.fresh_until }}</td>
+        <td>
+            <a href="{% url 'edit_vegetable' veg.id %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'delete_vegetable' veg.id %}" class="btn btn-danger">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

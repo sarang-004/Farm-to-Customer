@@ -1,0 +1,7 @@
+{% extends 'farm_app/base.html' %}
+{% block title %}Farmer Dashboard{% endblock %}
+{% block content %}
+<h2>Farmer Dashboard</h2>
+<a href="{% url 'vegetable_list' %}" class="btn btn-secondary">Manage Vegetables</a>
+<a href="{% url 'farmer_orders' %}" class="btn btn-secondary">View Orders</a>
+{% endblock %}

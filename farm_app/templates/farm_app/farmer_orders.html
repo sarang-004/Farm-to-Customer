@@ -1,0 +1,25 @@
+<!-- farm_app/templates/farm_app/farmer_orders.html -->
+{% extends 'farm_app/base.html' %}
+
+{% block content %}
+<h2>Farmer Orders</h2>
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Supermarket</th>
+        <th>Vegetable</th>
+        <th>Quantity</th>
+        <th>Delivery Deadline</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.supermarket_name }}</td>
+        <td>{{ order.vegetable.name }}</td>
+        <td>{{ order.quantity_ordered }}</td>
+        <td>{{ order.delivery_deadline }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{% url 'farmer_dashboard' %}">Back to Dashboard</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'farm_app/base.html' %}
+{% block title %}Search Vegetables{% endblock %}
+{% block content %}
+<h2>Search Vegetables</h2>
+<form method="get">
+    <input type="text" name="search" placeholder="Enter vegetable name" value="{{ query }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+{% if orders %}
+    <h3>Available in these supermarkets:</h3>
+    <ul>
+        {% for order in orders %}
+            <li>
+                {{ order.vegetable.name }} at {{ order.supermarket_name.username }} 
+                (Expected Arrival: {{ order.delivery_deadline }})
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No vegetables found in supermarkets.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'farm_app/base.html' %}
+
+{% block title %}Add Order{% endblock %}
+
+{% block content %}
+<h2>Add New Order</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Place Order</button>
+</form>
+
+<a href="{% url 'supermarket_orders' %}" class="btn btn-secondary">Back to Orders</a>
+
+{% endblock %}

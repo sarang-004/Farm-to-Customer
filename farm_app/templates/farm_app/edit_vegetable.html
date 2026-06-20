@@ -1,0 +1,12 @@
+<!-- farm_app/templates/farm_app/edit_vegetable.html -->
+{% extends 'farm_app/base.html' %}
+
+{% block content %}
+<h2>Edit Vegetable</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update</button>
+</form>
+<a href="{% url 'vegetable_list' %}">Back to Vegetable List</a>
+{% endblock %}
